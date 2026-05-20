@@ -33,7 +33,7 @@ pio device monitor
 
 ### 必要条件
 
-- PlatformIO（VSCode 拡張機能、または `pip install platformio`）
+- PlatformIO CLI（`pip install platformio`）— 必須。VSCode 拡張機能でも内部的に CLI が必要です
 - Seeed Studio XIAO ESP32S3 Sense を USB で PC に接続
 
 ### WiFi 設定
