@@ -12,9 +12,33 @@ WiFi (HTTP MJPEG) と USB シリアルの 2 つのモードでカメラ映像を
 | `wifi_vga` / `usb_vga` | VGA (640x480) |
 | `wifi_hd` / `usb_hd` | HD (1280x720) |
 
+## クイックスタート
+
+```bash
+# 1. リポジトリをクローン
+git clone https://github.com/Aosy0/ESP32S3-Decamera.git
+cd ESP32S3-Decamera
+
+# 2. WiFi 設定を編集（USB モードを使う場合はスキップ可）
+#    src/main.cpp の ssid / password を環境に合わせて変更
+
+# 3. ビルド & アップロード（例: WiFi QVGA）
+pio run -e wifi --target upload
+
+# 4. シリアルモニターで IP アドレスを確認
+pio device monitor
+```
+
 ## セットアップ
 
-WiFi 設定は `src/main.cpp` の以下の箇所を編集してください（USB モードでは不要です）：
+### 必要条件
+
+- PlatformIO（VSCode 拡張機能、または `pip install platformio`）
+- Seeed Studio XIAO ESP32S3 Sense を USB で PC に接続
+
+### WiFi 設定
+
+WiFi モードを使用する場合、`src/main.cpp` の以下の箇所を編集してください（USB モードでは不要です）：
 
 ```cpp
 const char* ssid = "SSID";
@@ -23,20 +47,20 @@ const char* password = "password";
 
 ### ビルド & アップロード
 
-WiFi モード:
+WiFi モード（ブラウザ視聴）:
 
 ```bash
-pio run -e wifi --target upload    # QVGA
-pio run -e wifi_vga --target upload  # VGA
-pio run -e wifi_hd --target upload   # HD
+pio run -e wifi --target upload       # QVGA (320x240)
+pio run -e wifi_vga --target upload   # VGA  (640x480)
+pio run -e wifi_hd --target upload    # HD   (1280x720)
 ```
 
-USB モード:
+USB モード（Python ビューア）:
 
 ```bash
-pio run -e usb --target upload      # QVGA
-pio run -e usb_vga --target upload  # VGA
-pio run -e usb_hd --target upload   # HD
+pio run -e usb --target upload        # QVGA (320x240)
+pio run -e usb_vga --target upload    # VGA  (640x480)
+pio run -e usb_hd --target upload     # HD   (1280x720)
 ```
 
 ## 使用方法
